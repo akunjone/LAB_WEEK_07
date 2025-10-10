@@ -8,6 +8,8 @@ pluginManagement {
             }
         }
         mavenCentral()
+        maven { url = uri("https://www.jetbrains.com/intellij-repository/releases") }
+        maven { url = uri("https://plugins.gradle.org/m2/") }
         gradlePluginPortal()
     }
 }

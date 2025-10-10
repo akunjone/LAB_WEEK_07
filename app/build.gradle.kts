@@ -1,7 +1,16 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+}
+
+val properties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if(localPropertiesFile.exists()){
+    properties.load(FileInputStream(localPropertiesFile))
 }
 
 android {
@@ -15,7 +24,16 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        buildFeatures{
+            buildConfig=true
+        }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        //build api
+        val mapsApiKey = properties.getProperty("MAPS_API_KEY")?:""
+        buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
     buildTypes {
